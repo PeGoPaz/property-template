@@ -9,27 +9,14 @@
   'use strict';
 
   const dict = window.SITE_STRINGS || {};
-
-  /** Translate: t('msgMinStay', { min: 3, n: 2, nightsWord: '…' }) */
-  function t(key, vars) {
-    let str = dict[key] !== undefined ? dict[key] : key;
-    if (vars) {
-      for (const k in vars) {
-        str = str.split('{' + k + '}').join(String(vars[k]));
-      }
-    }
-    return str;
-  }
+  const i18n = window.I18N_CORE.createI18n(dict);
 
   window.SITE_I18N = {
     lang: document.documentElement.getAttribute('lang') || 'en',
-    locale: dict.locale || 'en-US',
-    months: dict.months,
-    days: dict.days,
-    t: t,
-    /** Pluralized word for nights/guests */
-    plural: function (n, singularKey, pluralKey) {
-      return String(n) === '1' || n === 1 ? dict[singularKey] : dict[pluralKey];
-    },
+    locale: i18n.locale,
+    months: i18n.months,
+    days: i18n.days,
+    t: i18n.t,
+    plural: i18n.plural,
   };
 })();
