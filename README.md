@@ -57,9 +57,9 @@ is labelled with its file name and the size its spot expects.
    Actions they appear on the run's summary page.
 6. Push, and switch on deployment as described under [Deploy](#deploy).
 
-Needs Python 3 (CI runs 3.12) and nothing else to build. Node.js is only used to
-run the JavaScript tests, and regenerating photo formats needs `avifenc` and
-`cwebp`.
+Needs Python 3 (CI runs 3.12) and nothing else to build. Node.js (CI runs 26) is
+only used to run the JavaScript tests, and regenerating photo formats needs
+`avifenc` and `cwebp`.
 
 ```
 property.json          the property: name, address, languages, prices, photos
